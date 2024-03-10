@@ -82,15 +82,15 @@ Full list of flags with their defaults:
 	flag.PrintDefaults()
 
 	fmt.Fprintf(flag.CommandLine.Output(), `
-Buildifier can be also be configured via a JSON file.  The location of the file 
+Buildifier can be be configured via a JSON file.  The location of the file 
 is given by the -config flag, the BUILDIFIER_CONFIG environment variable, or 
-a file named '.buildifier.json' at the root of the workspace (e.g., in the same 
-directory as the WORKSPACE file).  The PWD environment variable or process 
-working directory is used to help find the workspace root.  If present, the file
-is loaded into memory and becomes the base configuration that command line flags
-override.  A sample configuration file can be printed to stdout by running 
-buildifier -config=example. The config file feature can be disabled completely 
-with -config=off.
+a file named '.buildifier.json'.  The configuration file will be resolved
+starting from the process working directory and searching up the file tree until
+a config file is (or isn't) found.  If found, the file is loaded into memory 
+and becomes the base configuration that the command line flags override.  A
+sample configuration file can be printed to stdout by running  buildifier 
+-config=example. The config file feature can be disabled completely with 
+-config=off.
 `)
 }
 

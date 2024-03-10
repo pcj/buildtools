@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-set -e
+set -ex
 
 if [ -z "$GITHUB_ACCESS_TOKEN" ]
 then
@@ -8,16 +8,18 @@ then
     exit 1
 fi
 
-TAG="$(git describe --abbrev=0 --tags | sed 's/* //')"
+#TAG="$(git describe --abbrev=0 --tags | sed 's/* //')"
+TAG="5.1.1-rc1"
 DATE="$(date +"%Y-%m-%d")"
 NAME="Release $TAG ($DATE)"
+COMMIT="588ab89bea1d749e968d67319a4557310a852303"
 
-GH_REPO="repos/bazelbuild/buildtools"
+GH_REPO="repos/pcj/buildtools"
 GH_AUTH_HEADER="Authorization: token $GITHUB_ACCESS_TOKEN"
 
-BIN_DIR=`mktemp -d -p "$DIR"`
+BIN_DIR=`mktemp -d`
 
-bazel clean
+#bazel clean
 bazel build --config=release //buildifier:all //buildozer:all //unused_deps:all
 
 for tool in "buildifier" "buildozer" "unused_deps"; do
@@ -29,7 +31,7 @@ for tool in "buildifier" "buildozer" "unused_deps"; do
 done;
 
 echo "Creating a draft release"
-API_JSON="{\"tag_name\": \"$TAG\", \"target_commitish\": \"master\", \"name\": \"$NAME\", \"draft\": true}"
+API_JSON="{\"tag_name\": \"$TAG\", \"target_commitish\": \"$COMMIT\", \"name\": \"$NAME\", \"draft\": true}"
 RESPONSE=$(curl -s --show-error -H "$GH_AUTH_HEADER" --data "$API_JSON" "https://api.github.com/$GH_REPO/releases")
 RELEASE_ID=$(echo $RESPONSE | jq -r '.id')
 RELEASE_URL=$(echo $RESPONSE | jq -r '.html_url')

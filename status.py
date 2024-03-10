@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 from __future__ import print_function, unicode_literals
 from subprocess import Popen, PIPE
@@ -19,7 +19,7 @@ def main():
 
     # rules_nodejs expects to read from volatile-status.txt
     print("BUILD_SCM_VERSION", tags.split("-")[0])
-    
+
     revision = run("git", "rev-parse", "HEAD")
     print("STABLE_buildScmRevision", revision)
 
