@@ -1,0 +1,6 @@
+{
+  "warningsList": [
+    "+print",
+    "-module-docstring"
+  ]
+}
